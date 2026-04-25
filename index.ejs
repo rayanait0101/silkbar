@@ -1,0 +1,86 @@
+<%- include('partials/header', {title: 'Commande — SilkBar'}) %>
+
+<div class="page-container">
+  <h1 class="page-title">Finaliser la commande</h1>
+
+  <div class="checkout-layout">
+    <form action="/checkout/confirm" method="POST" class="checkout-form">
+      <div class="form-section">
+        <h2>Informations personnelles</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom *</label>
+            <input type="text" name="firstName" required placeholder="Marie">
+          </div>
+          <div class="form-group">
+            <label>Nom *</label>
+            <input type="text" name="lastName" required placeholder="Dupont">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" name="email" required placeholder="marie@exemple.fr">
+        </div>
+        <div class="form-group">
+          <label>Téléphone</label>
+          <input type="tel" name="phone" placeholder="+33 6 00 00 00 00">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Adresse de livraison</h2>
+        <div class="form-group">
+          <label>Adresse *</label>
+          <input type="text" name="address" required placeholder="12 Rue de la Paix">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Code postal *</label>
+            <input type="text" name="zip" required placeholder="75001">
+          </div>
+          <div class="form-group">
+            <label>Ville *</label>
+            <input type="text" name="city" required placeholder="Paris">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Paiement</h2>
+        <div class="payment-options">
+          <label class="payment-opt active">
+            <input type="radio" name="payment" value="card" checked>
+            💳 Carte bancaire
+          </label>
+          <label class="payment-opt">
+            <input type="radio" name="payment" value="paypal">
+            🅿️ PayPal
+          </label>
+        </div>
+        <p class="payment-note">🔒 Paiement 100% sécurisé — tes données sont protégées</p>
+      </div>
+
+      <button type="submit" class="btn-primary btn-checkout">
+        Confirmer ma commande — <%= total.toFixed(2) %>€ →
+      </button>
+    </form>
+
+    <div class="checkout-summary">
+      <h2>Ta commande</h2>
+      <% cart.forEach(item => { %>
+      <div class="checkout-item">
+        <span><%= item.name %> (×<%= item.qty %>)</span>
+        <span><%= (item.price * item.qty).toFixed(2) %>€</span>
+      </div>
+      <% }) %>
+      <div class="summary-row"><span>Sous-total</span><span><%= subtotal.toFixed(2) %>€</span></div>
+      <div class="summary-row"><span>Livraison</span><span><%= shipping === 0 ? 'Gratuite' : shipping.toFixed(2) + '€' %></span></div>
+      <div class="summary-total"><span>Total</span><span><%= total.toFixed(2) %>€</span></div>
+      <div class="delivery-estimate">
+        📦 Livraison estimée : <strong>8-15 jours ouvrés</strong>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

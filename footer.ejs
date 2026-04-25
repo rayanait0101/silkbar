@@ -1,0 +1,39 @@
+<%- include('partials/header', {title: 'Commande confirmée — SilkBar'}) %>
+
+<div class="confirmation-page">
+  <div class="confirmation-card">
+    <div class="confirm-icon">✨</div>
+    <h1>Merci <%= firstName %> !</h1>
+    <p class="confirm-subtitle">Ta commande a bien été reçue.</p>
+    <div class="order-ref">Référence : <strong><%= orderRef %></strong></div>
+    <p class="confirm-email">Un email de confirmation a été envoyé à <strong><%= email %></strong></p>
+
+    <div class="confirm-details">
+      <div class="confirm-step">
+        <span class="step-num">1</span>
+        <div>
+          <strong>Commande reçue</strong>
+          <p>Nous préparons ta commande</p>
+        </div>
+      </div>
+      <div class="confirm-step">
+        <span class="step-num">2</span>
+        <div>
+          <strong>Expédition</strong>
+          <p>Ton colis part sous 24-48h</p>
+        </div>
+      </div>
+      <div class="confirm-step">
+        <span class="step-num">3</span>
+        <div>
+          <strong>Livraison</strong>
+          <p>Estimée en 8-15 jours ouvrés</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="/" class="btn-primary">Retour à l'accueil</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

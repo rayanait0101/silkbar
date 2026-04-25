@@ -1,0 +1,68 @@
+<%- include('partials/header', {title: 'Panier — SilkBar'}) %>
+
+<div class="page-container">
+  <h1 class="page-title">Mon Panier</h1>
+
+  <% if (cart.length === 0) { %>
+  <div class="empty-cart">
+    <div class="empty-icon">🛍️</div>
+    <h2>Ton panier est vide</h2>
+    <p>Découvre notre mini lisseur sans fil !</p>
+    <a href="/product" class="btn-primary">Voir le produit →</a>
+  </div>
+  <% } else { %>
+
+  <div class="cart-layout">
+    <div class="cart-items">
+      <% cart.forEach((item, i) => { %>
+      <div class="cart-item">
+        <div class="cart-item-visual">
+          <div class="cart-prod-icon">💇</div>
+        </div>
+        <div class="cart-item-info">
+          <h3><%= item.name %></h3>
+          <p>Couleur : <strong><%= item.color %></strong></p>
+          <p>Quantité : <%= item.qty %></p>
+        </div>
+        <div class="cart-item-price">
+          <%= (item.price * item.qty).toFixed(2) %>€
+        </div>
+        <form action="/cart/remove" method="POST">
+          <input type="hidden" name="index" value="<%= i %>">
+          <button type="submit" class="remove-btn">✕</button>
+        </form>
+      </div>
+      <% }) %>
+    </div>
+
+    <div class="cart-summary">
+      <h2>Récapitulatif</h2>
+      <div class="summary-row">
+        <span>Sous-total</span>
+        <span><%= subtotal.toFixed(2) %>€</span>
+      </div>
+      <div class="summary-row">
+        <span>Livraison</span>
+        <span><%= shipping === 0 ? 'Gratuite 🎉' : shipping.toFixed(2) + '€' %></span>
+      </div>
+      <% if (shipping > 0) { %>
+      <div class="shipping-progress">
+        <p>Plus que <strong><%= (50 - subtotal).toFixed(2) %>€</strong> pour la livraison gratuite !</p>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: <%= Math.min(100, subtotal/50*100) %>%"></div>
+        </div>
+      </div>
+      <% } %>
+      <div class="summary-total">
+        <span>Total</span>
+        <span><%= total.toFixed(2) %>€</span>
+      </div>
+      <a href="/checkout" class="btn-primary">Commander →</a>
+      <a href="/product" class="btn-secondary">Continuer mes achats</a>
+    </div>
+  </div>
+
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

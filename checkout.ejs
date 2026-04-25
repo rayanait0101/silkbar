@@ -1,0 +1,118 @@
+<%- include('partials/header', {title: 'SilkBar — Mini Lisseur Sans Fil 2-en-1'}) %>
+
+<div class="product-page">
+  <div class="breadcrumb"><a href="/">Accueil</a> › Boutique</div>
+
+  <div class="product-layout">
+
+    <!-- Galerie -->
+    <div class="product-gallery">
+      <div class="main-image">
+        <div class="image-placeholder">
+          <div class="prod-visual-large">
+            <div class="pv-bar pv-1" id="colorPreview"></div>
+            <div class="pv-bar pv-2"></div>
+            <div class="pv-glow"></div>
+          </div>
+          <div class="image-label">Mini Lisseur Sans Fil 2-en-1</div>
+        </div>
+      </div>
+      <div class="thumb-row">
+        <% product.colors.forEach(c => { %>
+        <div class="thumb" onclick="selectColor('<%= c.code %>', '<%= c.hex %>', '<%= c.name %>', this)" style="border-color: <%= c.hex %>">
+          <div style="width:100%;height:100%;background:<%= c.hex %>;border-radius:6px;opacity:0.7"></div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <!-- Infos -->
+    <div class="product-info">
+      <div class="product-badges">
+        <span class="badge badge-promo">-38%</span>
+        <span class="badge badge-stock">🔥 Stock limité</span>
+      </div>
+
+      <h1 class="product-title"><%= product.name %></h1>
+      <p class="product-subtitle"><%= product.subtitle %></p>
+
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="rating-num"><%= product.rating %></span>
+        <span class="rating-count">(<%= product.reviews.toLocaleString('fr') %> avis)</span>
+        <span class="sold-count">· <%= product.sold %> vendus</span>
+      </div>
+
+      <div class="product-price">
+        <span class="price-current"><%= product.price.toFixed(2) %>€</span>
+        <span class="price-was"><%= product.originalPrice.toFixed(2) %>€</span>
+        <span class="price-save">Économisez <%= (product.originalPrice - product.price).toFixed(2) %>€</span>
+      </div>
+
+      <form action="/cart/add" method="POST" class="add-to-cart-form">
+
+        <div class="option-group">
+          <label>Couleur : <strong id="colorLabel">Rose</strong></label>
+          <div class="color-options">
+            <% product.colors.forEach((c, i) => { %>
+            <label class="color-radio">
+              <input type="radio" name="color" value="<%= c.code %>" <%= i === 0 ? 'checked' : '' %> onchange="updateColor('<%= c.hex %>', '<%= c.name %>')">
+              <span class="color-swatch" style="background:<%= c.hex %>" title="<%= c.name %>"></span>
+            </label>
+            <% }) %>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label>Quantité</label>
+          <div class="qty-selector">
+            <button type="button" onclick="changeQty(-1)">−</button>
+            <input type="number" name="qty" id="qtyInput" value="1" min="1" max="10">
+            <button type="button" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary btn-add">
+          Ajouter au panier — <span id="btnPrice"><%= product.price.toFixed(2) %>€</span>
+        </button>
+      </form>
+
+      <div class="trust-badges">
+        <div class="trust"><span>🚚</span><p><strong>Livraison gratuite</strong><br>Dès 50€ d'achat</p></div>
+        <div class="trust"><span>🔒</span><p><strong>Paiement sécurisé</strong><br>CB, PayPal, Stripe</p></div>
+        <div class="trust"><span>↩️</span><p><strong>30j satisfait ou remboursé</strong><br>Sans questions</p></div>
+      </div>
+
+      <div class="features-list">
+        <h3>Ce qui est inclus</h3>
+        <ul>
+          <% product.features.forEach(f => { %>
+          <li><%= f %></li>
+          <% }) %>
+        </ul>
+      </div>
+
+      <div class="product-desc">
+        <h3>Description</h3>
+        <p><%= product.description %></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function changeQty(delta) {
+  const input = document.getElementById('qtyInput');
+  const val = Math.max(1, Math.min(10, parseInt(input.value) + delta));
+  input.value = val;
+  document.getElementById('btnPrice').textContent = (val * <%= product.price %>).toFixed(2) + '€';
+}
+function updateColor(hex, name) {
+  document.getElementById('colorLabel').textContent = name;
+  document.getElementById('colorPreview').style.background = hex;
+}
+// Init
+document.getElementById('colorPreview').style.background = '<%= product.colors[0].hex %>';
+</script>
+
+<%- include('partials/footer') %>

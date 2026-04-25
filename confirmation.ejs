@@ -1,0 +1,128 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✦ Nouveau · Sans fil</span>
+    <h1>La liberté<br><em>entre tes mains</em></h1>
+    <p>Le mini lisseur 2-en-1 qui lisse ET boucle en 30 secondes — sans câble, sans compromis.</p>
+    <div class="hero-cta">
+      <a href="/product" class="btn-primary">Découvrir →</a>
+      <div class="hero-price">
+        <span class="price-main">79,99€</span>
+        <span class="price-old">129,99€</span>
+        <span class="price-badge">-38%</span>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>10k+</strong><span>Clientes</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>4.8★</strong><span>Note moyenne</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><strong>30j</strong><span>Satisfait ou remboursé</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-image-box">
+      <div class="product-silhouette">
+        <div class="prod-shape prod-1"></div>
+        <div class="prod-shape prod-2"></div>
+        <div class="floating-badge badge-1">Sans fil</div>
+        <div class="floating-badge badge-2">2-en-1</div>
+        <div class="floating-badge badge-3">180°C</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features-strip">
+  <div class="features-inner">
+    <div class="feat">🚚 Livraison gratuite dès 50€</div>
+    <div class="feat-sep">·</div>
+    <div class="feat">🔒 Paiement sécurisé</div>
+    <div class="feat-sep">·</div>
+    <div class="feat">↩️ Retours sous 30 jours</div>
+    <div class="feat-sep">·</div>
+    <div class="feat">⭐ 10 000+ clientes satisfaites</div>
+  </div>
+</section>
+
+<section class="why-section">
+  <div class="section-header">
+    <span class="section-tag">Pourquoi SilkBar ?</span>
+    <h2>Conçu pour ta liberté</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">🔋</div>
+      <h3>100% sans fil</h3>
+      <p>Finis les câbles enchevêtrés. Lisse-toi n'importe où — salle de bain, bureau, avion.</p>
+    </div>
+    <div class="why-card why-card--featured">
+      <div class="why-icon">⚡</div>
+      <h3>Prêt en 30 sec</h3>
+      <p>Technologie à montée en température ultra-rapide. Parfait pour les matins pressés.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🌡️</div>
+      <h3>Température constante</h3>
+      <p>180°C stables pour un résultat professionnel sans endommager tes cheveux.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💇</div>
+      <h3>2-en-1 polyvalent</h3>
+      <p>Lisse ou boucle selon ton humeur. Deux looks, un seul outil.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">✈️</div>
+      <h3>Ultra-compact</h3>
+      <p>Format mini qui rentre dans ton sac à main. Ton allié de voyage idéal.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <h3>Céramique protecteur</h3>
+      <p>Revêtement céramique qui glisse et protège chaque mèche pour un éclat naturel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="colors-section">
+  <div class="section-header">
+    <span class="section-tag">4 coloris disponibles</span>
+    <h2>À ton image</h2>
+  </div>
+  <div class="colors-showcase">
+    <% product.colors.forEach(color => { %>
+    <div class="color-item">
+      <div class="color-dot" style="background-color: <%= color.hex %>"></div>
+      <span><%= color.name %></span>
+    </div>
+    <% }) %>
+  </div>
+  <a href="/product" class="btn-primary btn-centered">Commander maintenant →</a>
+</section>
+
+<section class="reviews-section">
+  <div class="section-header">
+    <span class="section-tag">Elles l'adorent</span>
+    <h2>4.8★ · 2 347 avis</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Je l'emporte partout avec moi, même en voyage d'affaires. Un vrai game-changer !"</p>
+      <span>Camille R.</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Mes cheveux sont lisses en 5 minutes. J'ai enfin trouvé THE lisseur de mon sac."</p>
+      <span>Léa M.</span>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p>"Super pratique et joli ! La couleur mauve est magnifique. Livraison rapide."</p>
+      <span>Sofia B.</span>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
